@@ -73,6 +73,13 @@
 }</code></pre>
     <p>Force a theme with <code>&lt;html data-theme="light"&gt;</code> or <code>"dark"</code>. Without it, the visitor's system setting decides.</p>
 
+    <h3>Check Your Pages</h3>
+    <p>sws-ui gets the components right. The words and flows you put in them matter as much: button names, alert wording, when to use a modal. The <a href="https://github.com/saywebsolutions/apple-hig-1992">hig-1992 MCP server</a> gives Claude all 1,359 page-cited rules from the book, plus a guided design review.</p>
+<pre><code>git clone https://github.com/saywebsolutions/apple-hig-1992.git
+cd apple-hig-1992/mcp &amp;&amp; npm install
+claude mcp add --scope user hig-1992 -- "$PWD/run.sh"</code></pre>
+    <p>Then ask: <em>"Review the signup form in contact.html against the HIG."</em></p>
+
     <h3>Palette</h3>
     <p class="hig">Few colors, one accent, neutral grays, status colors always paired with a shape or words. <b>HIG pp. 263–265.</b> A build check keeps every text pair at WCAG AA or better in both themes.</p>
     <div class="swatches">

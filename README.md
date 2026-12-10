@@ -6,6 +6,7 @@ The Say Web Solutions design system. A small, plain-CSS take on Bootstrap 3: the
 - Light and dark themes from one set of tokens
 - Every text color pair checked for WCAG AA contrast at build time
 - Each rule's reasoning, with HIG page cites, in [HIG.md](HIG.md)
+- A companion MCP server checks your own pages against the same guidelines ([below](#check-your-pages-against-the-hig))
 
 Live reference: https://saywebsolutions.github.io/sws-ui/
 
@@ -56,6 +57,22 @@ Most markup works unchanged. The differences, each on purpose:
 - **`.btn-primary`** means the default action, the one Return triggers. Use one per form or dialog.
 - **Grid** is flexbox, so columns in a row are equal height. No `push`/`pull`.
 - **Left out:** glyphicons, carousel, popovers, tooltips, scrollspy, affix, jumbotron, media object, progress bars, `form-horizontal`, `pager`, `btn-xs`. Add them in your site if you need them.
+
+## Check your pages against the HIG
+
+sws-ui gets its components right, but the HIG also covers what you put in them: button names, alert wording, when to use a modal. [apple-hig-1992](https://github.com/saywebsolutions/apple-hig-1992) is an MCP server and Claude skill that searches all 1,359 page-cited rules in the book and reviews designs against them.
+
+```bash
+git clone https://github.com/saywebsolutions/apple-hig-1992.git
+cd apple-hig-1992/mcp && npm install
+claude mcp add --scope user hig-1992 -- "$PWD/run.sh"   # needs nvm; see its README otherwise
+```
+
+Then ask Claude things like:
+
+- "Review the signup form in `contact.html` against the HIG."
+- "Which button should be the default in this delete dialog?" The `hig_search` tool returns the p. 206 rules: no default button when the likely action is dangerous.
+- "Write the alert for a payment that failed." The `hig_alert_message` prompt drafts one using the book's language rules.
 
 ## Build
 
