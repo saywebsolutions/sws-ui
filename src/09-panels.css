@@ -1,0 +1,36 @@
+/* Panels and wells */
+
+.panel {
+  margin-bottom: var(--sws-space-5);
+  background: var(--sws-bg);
+  border: 1px solid var(--sws-divider);
+  border-radius: var(--sws-radius);
+}
+.panel-heading {
+  padding: var(--sws-space-3) var(--sws-space-4);
+  border-bottom: 1px solid var(--sws-divider);
+}
+.panel-title { margin: 0; font-size: 1rem; font-weight: 600; }
+.panel-body { padding: var(--sws-space-4); }
+.panel-body > :last-child { margin-bottom: 0; }
+.panel-footer {
+  padding: var(--sws-space-3) var(--sws-space-4);
+  background: var(--sws-bg-alt);
+  border-top: 1px solid var(--sws-divider);
+  border-radius: 0 0 var(--sws-radius) var(--sws-radius);
+}
+.panel > .table,
+.panel > .table-responsive { margin-bottom: 0; }
+.panel > .table > :is(thead, tbody) > tr > :first-child { padding-left: var(--sws-space-4); }
+.panel > .table > :is(thead, tbody) > tr > :last-child { padding-right: var(--sws-space-4); }
+
+.panel-primary { border-color: var(--sws-accent); }
+.panel-primary > .panel-heading { color: var(--sws-on-accent); background: var(--sws-accent); border-color: var(--sws-accent); }
+
+.well {
+  margin-bottom: var(--sws-space-5);
+  padding: var(--sws-space-4);
+  background: var(--sws-bg-alt);
+  border-radius: var(--sws-radius);
+}
+.well > :last-child { margin-bottom: 0; }

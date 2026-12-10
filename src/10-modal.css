@@ -1,0 +1,52 @@
+/* Modal: a native <dialog>.
+     <dialog class="modal" id="m" aria-labelledby="m-title">
+       <form method="dialog">
+         <div class="modal-header"><h2 class="modal-title" id="m-title">…</h2></div>
+         <div class="modal-body">…</div>
+         <div class="modal-footer">
+           <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+           <button class="btn btn-primary" value="save">Save</button>
+         </div>
+       </form>
+     </dialog>
+   Make the default action the only submit button, so Return in any field
+   triggers it; other buttons are type="button" data-dismiss="modal".
+   Escape is Cancel (HIG p. 206). There is no close box: it closes by its buttons,
+   like the HIG's movable modal dialog (p. 186). A click outside does nothing, so work is never thrown
+   away by accident (HIG p. 10). */
+
+.modal {
+  /* One-fifth of the free space above, the rest below (HIG p. 150) */
+  position: fixed;
+  inset: 20% 0 auto;
+  transform: translateY(-20%);
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: 0 auto;
+  padding: 0;
+  overflow: auto;
+  color: var(--sws-text);
+  background: var(--sws-bg);
+  border: 1px solid var(--sws-divider);
+  border-radius: calc(var(--sws-radius) * 2);
+  box-shadow: var(--sws-shadow-lg);
+}
+.modal::backdrop { background: rgb(0 0 0 / 0.4); }
+.modal-sm { width: min(22rem, calc(100% - 2rem)); }
+.modal-lg { width: min(48rem, calc(100% - 2rem)); }
+
+.modal-header { position: relative; padding: var(--sws-space-4) var(--sws-space-5) 0; }
+.modal-title { margin: 0; font-size: 1.125rem; font-weight: 600; }
+.modal-body { padding: var(--sws-space-3) var(--sws-space-5); }
+.modal-body > :last-child { margin-bottom: 0; }
+
+/* Buttons at the end, the action last with Cancel to its left. A destructive
+   choice such as "Don't Save" goes .pull-left, away from the others (HIG pp. 196, 201). */
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sws-space-2);
+  padding: var(--sws-space-3) var(--sws-space-5) var(--sws-space-5);
+}
+.modal-footer > .pull-left { float: none; margin-right: auto; }

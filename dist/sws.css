@@ -1,0 +1,1081 @@
+/*! sws-ui v0.1.0 | MIT | https://github.com/saywebsolutions/sws-ui */
+/* Tokens
+   Every color is one light-dark() pair, so light and dark mode share one source.
+   Sites (and users) override any token on :root. See HIG.md, "Color". */
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --sws-bg:            light-dark(#ffffff, #1c1c1e);
+  --sws-bg-alt:        light-dark(#f4f4f5, #2a2a2d);
+  --sws-bg-sunken:     light-dark(#ebebee, #141416);
+
+  /* Text */
+  --sws-text:          light-dark(#1c1c1e, #ececee);
+  --sws-text-muted:    light-dark(#5c5c63, #a4a4ab);
+
+  /* Lines: dividers are quiet, control borders must stay visible (3:1) */
+  --sws-divider:       light-dark(#dcdce0, #3a3a3e);
+  --sws-border:        light-dark(#8a8a92, #7a7a82);
+
+  /* One accent. Deep blue, never light blue for text (HIG p. 265) */
+  --sws-accent:        light-dark(#1f53c4, #8ab0ff);
+  --sws-accent-strong: light-dark(#173f97, #b3ccff);
+  --sws-on-accent:     light-dark(#ffffff, #10141f);
+  --sws-accent-tint:   light-dark(#e8eefb, #1e2a44);
+
+  /* Status. Each one is always paired with a shape or words (HIG p. 263) */
+  --sws-success:       light-dark(#1d7a3e, #6fd391);
+  --sws-success-tint:  light-dark(#e6f4ea, #18301f);
+  --sws-caution:       light-dark(#8a5a00, #f2c14e);
+  --sws-caution-tint:  light-dark(#fdf3dc, #33290f);
+  --sws-danger:        light-dark(#b42318, #ff8a80);
+  --sws-on-danger:     light-dark(#ffffff, #1f0d0b);
+  --sws-danger-tint:   light-dark(#fdecea, #3a1714);
+
+  --sws-focus:         light-dark(#1f53c4, #8ab0ff);
+
+  /* Type */
+  --sws-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sws-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sws-font-size: 1rem;
+  --sws-line-height: 1.5;
+
+  /* Space: one 4px-based scale */
+  --sws-space-1: 0.25rem;
+  --sws-space-2: 0.5rem;
+  --sws-space-3: 0.75rem;
+  --sws-space-4: 1rem;
+  --sws-space-5: 1.5rem;
+  --sws-space-6: 2rem;
+
+  /* Shape */
+  --sws-radius: 6px;
+  --sws-radius-sm: 4px;
+  --sws-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 16px rgb(0 0 0 / 0.08);
+  --sws-shadow-lg: 0 2px 4px rgb(0 0 0 / 0.1), 0 16px 48px rgb(0 0 0 / 0.2);
+
+  --sws-gutter: 30px;
+  --sws-speed: 120ms;
+}
+
+/* The user's choice wins over the OS setting (HIG p. 258) */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* Base: a small reset, then sensible defaults */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sws-font);
+  font-size: var(--sws-font-size);
+  line-height: var(--sws-line-height);
+  color: var(--sws-text);
+  background: var(--sws-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg, video, canvas { vertical-align: middle; }
+img, video { max-width: 100%; height: auto; }
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+/* One visible focus indicator, keyboard only (HIG pp. 25, 198) */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--sws-focus);
+  outline-offset: 2px;
+}
+
+::selection { background: var(--sws-accent-tint); }
+
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+
+/* Type */
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  margin: var(--sws-space-6) 0 var(--sws-space-3);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+h1, .h1 { font-size: 2.25rem; }
+h2, .h2 { font-size: 1.75rem; }
+h3, .h3 { font-size: 1.375rem; }
+h4, .h4 { font-size: 1.125rem; }
+h5, .h5 { font-size: 1rem; }
+h6, .h6 { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.04em; }
+h1:first-child, h2:first-child, h3:first-child,
+h4:first-child, h5:first-child, h6:first-child { margin-top: 0; }
+
+h1 small, h2 small, h3 small, h4 small, h5 small, h6 small,
+.h1 small, .h2 small, .h3 small, .h4 small, .h5 small, .h6 small {
+  font-weight: 400;
+  color: var(--sws-text-muted);
+}
+
+p, ul, ol, dl, blockquote, pre, table, figure { margin: 0 0 var(--sws-space-4); }
+
+.lead { font-size: 1.25rem; font-weight: 300; line-height: 1.45; }
+small, .small { font-size: 0.875em; }
+strong, b { font-weight: 600; }
+mark, .mark { padding: 0 0.2em; background: var(--sws-caution-tint); color: inherit; }
+abbr[title] { text-decoration: underline dotted; cursor: help; }
+
+a {
+  color: var(--sws-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover { color: var(--sws-accent-strong); text-decoration-thickness: 2px; }
+
+ul, ol { padding-left: 1.5em; }
+ul ul, ol ol, ul ol, ol ul { margin: 0; }
+.list-unstyled { padding-left: 0; list-style: none; }
+.list-inline { padding-left: 0; list-style: none; }
+.list-inline > li { display: inline-block; margin: 0 var(--sws-space-3) 0 0; }
+
+dt { font-weight: 600; }
+dd { margin: 0 0 var(--sws-space-2); }
+
+blockquote {
+  padding: var(--sws-space-1) var(--sws-space-4);
+  border-left: 3px solid var(--sws-divider);
+  color: var(--sws-text-muted);
+}
+blockquote footer { margin-top: var(--sws-space-2); font-size: 0.875em; }
+blockquote footer::before { content: "\2014\00a0"; }
+
+hr {
+  height: 0;
+  margin: var(--sws-space-6) 0;
+  border: 0;
+  border-top: 1px solid var(--sws-divider);
+}
+
+code, kbd, pre, samp { font-family: var(--sws-font-mono); font-size: 0.875em; }
+code {
+  padding: 0.1em 0.35em;
+  background: var(--sws-bg-alt);
+  border-radius: var(--sws-radius-sm);
+}
+kbd {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--sws-border);
+  border-bottom-width: 2px;
+  border-radius: var(--sws-radius-sm);
+  white-space: nowrap;
+}
+pre {
+  padding: var(--sws-space-4);
+  overflow: auto;
+  background: var(--sws-bg-alt);
+  border-radius: var(--sws-radius);
+  line-height: 1.45;
+}
+pre code { padding: 0; background: none; font-size: 1em; }
+
+.page-header {
+  margin: var(--sws-space-6) 0 var(--sws-space-5);
+  padding-bottom: var(--sws-space-3);
+  border-bottom: 1px solid var(--sws-divider);
+}
+.page-header h1 { margin: 0; }
+
+.text-left    { text-align: left; }
+.text-right   { text-align: right; }
+.text-center  { text-align: center; }
+.text-nowrap  { white-space: nowrap; }
+.text-muted   { color: var(--sws-text-muted); }
+.text-primary { color: var(--sws-accent); }
+.text-success { color: var(--sws-success); }
+.text-warning { color: var(--sws-caution); }
+.text-danger  { color: var(--sws-danger); }
+.text-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Truncate in the middle, keeping the end of a name (HIG p. 221):
+   <span class="text-middle"><span>Annual Report Fin</span><span>al v12.pdf</span></span> */
+.text-middle { display: flex; min-width: 0; max-width: 100%; }
+.text-middle > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text-middle > :last-child { flex-shrink: 0; white-space: pre; }
+
+/* Grid: Bootstrap 3 class names and breakpoints, built on flexbox.
+   xs < 768px <= sm < 992px <= md < 1200px <= lg
+   The .col-* and .col-*-offset-* rules are generated by build.mjs. */
+
+.container,
+.container-fluid {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: calc(var(--sws-gutter) / 2);
+}
+@media (min-width: 768px)  { .container { max-width: 750px; } }
+@media (min-width: 992px)  { .container { max-width: 970px; } }
+@media (min-width: 1200px) { .container { max-width: 1170px; } }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: calc(var(--sws-gutter) / -2);
+}
+
+[class*="col-xs-"],
+[class*="col-sm-"],
+[class*="col-md-"],
+[class*="col-lg-"] {
+  flex: 0 0 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding-inline: calc(var(--sws-gutter) / 2);
+}
+
+/* Generated by build.mjs */
+.col-xs-1 { flex: 0 0 8.333333%; max-width: 8.333333%; }
+.col-xs-2 { flex: 0 0 16.666667%; max-width: 16.666667%; }
+.col-xs-3 { flex: 0 0 25%; max-width: 25%; }
+.col-xs-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+.col-xs-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
+.col-xs-6 { flex: 0 0 50%; max-width: 50%; }
+.col-xs-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+.col-xs-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+.col-xs-9 { flex: 0 0 75%; max-width: 75%; }
+.col-xs-10 { flex: 0 0 83.333333%; max-width: 83.333333%; }
+.col-xs-11 { flex: 0 0 91.666667%; max-width: 91.666667%; }
+.col-xs-12 { flex: 0 0 100%; max-width: 100%; }
+.col-xs-offset-0 { margin-left: 0; }
+.col-xs-offset-1 { margin-left: 8.333333%; }
+.col-xs-offset-2 { margin-left: 16.666667%; }
+.col-xs-offset-3 { margin-left: 25%; }
+.col-xs-offset-4 { margin-left: 33.333333%; }
+.col-xs-offset-5 { margin-left: 41.666667%; }
+.col-xs-offset-6 { margin-left: 50%; }
+.col-xs-offset-7 { margin-left: 58.333333%; }
+.col-xs-offset-8 { margin-left: 66.666667%; }
+.col-xs-offset-9 { margin-left: 75%; }
+.col-xs-offset-10 { margin-left: 83.333333%; }
+.col-xs-offset-11 { margin-left: 91.666667%; }
+@media (min-width: 768px) {
+  .col-sm-1 { flex: 0 0 8.333333%; max-width: 8.333333%; }
+  .col-sm-2 { flex: 0 0 16.666667%; max-width: 16.666667%; }
+  .col-sm-3 { flex: 0 0 25%; max-width: 25%; }
+  .col-sm-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+  .col-sm-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
+  .col-sm-6 { flex: 0 0 50%; max-width: 50%; }
+  .col-sm-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+  .col-sm-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+  .col-sm-9 { flex: 0 0 75%; max-width: 75%; }
+  .col-sm-10 { flex: 0 0 83.333333%; max-width: 83.333333%; }
+  .col-sm-11 { flex: 0 0 91.666667%; max-width: 91.666667%; }
+  .col-sm-12 { flex: 0 0 100%; max-width: 100%; }
+  .col-sm-offset-0 { margin-left: 0; }
+  .col-sm-offset-1 { margin-left: 8.333333%; }
+  .col-sm-offset-2 { margin-left: 16.666667%; }
+  .col-sm-offset-3 { margin-left: 25%; }
+  .col-sm-offset-4 { margin-left: 33.333333%; }
+  .col-sm-offset-5 { margin-left: 41.666667%; }
+  .col-sm-offset-6 { margin-left: 50%; }
+  .col-sm-offset-7 { margin-left: 58.333333%; }
+  .col-sm-offset-8 { margin-left: 66.666667%; }
+  .col-sm-offset-9 { margin-left: 75%; }
+  .col-sm-offset-10 { margin-left: 83.333333%; }
+  .col-sm-offset-11 { margin-left: 91.666667%; }
+}
+@media (min-width: 992px) {
+  .col-md-1 { flex: 0 0 8.333333%; max-width: 8.333333%; }
+  .col-md-2 { flex: 0 0 16.666667%; max-width: 16.666667%; }
+  .col-md-3 { flex: 0 0 25%; max-width: 25%; }
+  .col-md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+  .col-md-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
+  .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+  .col-md-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+  .col-md-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+  .col-md-9 { flex: 0 0 75%; max-width: 75%; }
+  .col-md-10 { flex: 0 0 83.333333%; max-width: 83.333333%; }
+  .col-md-11 { flex: 0 0 91.666667%; max-width: 91.666667%; }
+  .col-md-12 { flex: 0 0 100%; max-width: 100%; }
+  .col-md-offset-0 { margin-left: 0; }
+  .col-md-offset-1 { margin-left: 8.333333%; }
+  .col-md-offset-2 { margin-left: 16.666667%; }
+  .col-md-offset-3 { margin-left: 25%; }
+  .col-md-offset-4 { margin-left: 33.333333%; }
+  .col-md-offset-5 { margin-left: 41.666667%; }
+  .col-md-offset-6 { margin-left: 50%; }
+  .col-md-offset-7 { margin-left: 58.333333%; }
+  .col-md-offset-8 { margin-left: 66.666667%; }
+  .col-md-offset-9 { margin-left: 75%; }
+  .col-md-offset-10 { margin-left: 83.333333%; }
+  .col-md-offset-11 { margin-left: 91.666667%; }
+}
+@media (min-width: 1200px) {
+  .col-lg-1 { flex: 0 0 8.333333%; max-width: 8.333333%; }
+  .col-lg-2 { flex: 0 0 16.666667%; max-width: 16.666667%; }
+  .col-lg-3 { flex: 0 0 25%; max-width: 25%; }
+  .col-lg-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+  .col-lg-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
+  .col-lg-6 { flex: 0 0 50%; max-width: 50%; }
+  .col-lg-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+  .col-lg-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+  .col-lg-9 { flex: 0 0 75%; max-width: 75%; }
+  .col-lg-10 { flex: 0 0 83.333333%; max-width: 83.333333%; }
+  .col-lg-11 { flex: 0 0 91.666667%; max-width: 91.666667%; }
+  .col-lg-12 { flex: 0 0 100%; max-width: 100%; }
+  .col-lg-offset-0 { margin-left: 0; }
+  .col-lg-offset-1 { margin-left: 8.333333%; }
+  .col-lg-offset-2 { margin-left: 16.666667%; }
+  .col-lg-offset-3 { margin-left: 25%; }
+  .col-lg-offset-4 { margin-left: 33.333333%; }
+  .col-lg-offset-5 { margin-left: 41.666667%; }
+  .col-lg-offset-6 { margin-left: 50%; }
+  .col-lg-offset-7 { margin-left: 58.333333%; }
+  .col-lg-offset-8 { margin-left: 66.666667%; }
+  .col-lg-offset-9 { margin-left: 75%; }
+  .col-lg-offset-10 { margin-left: 83.333333%; }
+  .col-lg-offset-11 { margin-left: 91.666667%; }
+}
+
+/* Buttons
+   .btn-primary marks the default action: the one Return/Enter triggers.
+   Use at most one per form or dialog, and never on a destructive action
+   (HIG p. 206). .btn-default is Bootstrap's name for an ordinary button. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sws-space-2);
+  min-height: 2.5rem;
+  padding: 0.4375rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  color: var(--sws-text);
+  background: var(--sws-bg);
+  border: 1px solid var(--sws-border);
+  border-radius: var(--sws-radius);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--sws-speed), border-color var(--sws-speed), color var(--sws-speed);
+}
+.btn:hover { color: var(--sws-text); background: var(--sws-bg-alt); text-decoration: none; }
+
+/* Pressed: darken while held, so the click visibly lands (HIG pp. 205, 260) */
+.btn:active,
+.btn.active { background: var(--sws-bg-sunken); box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.15); }
+
+.btn-primary {
+  color: var(--sws-on-accent);
+  background: var(--sws-accent);
+  border-color: var(--sws-accent);
+}
+.btn-primary:hover { color: var(--sws-on-accent); background: var(--sws-accent-strong); border-color: var(--sws-accent-strong); }
+.btn-primary:active,
+.btn-primary.active { color: var(--sws-on-accent); background: var(--sws-accent-strong); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.25); }
+
+/* Destructive: red words on an ordinary button, so it never looks like the
+   default action. It fills only while the pointer is on it (HIG pp. 201, 206). */
+.btn-danger { color: var(--sws-danger); border-color: var(--sws-danger); }
+.btn-danger:hover { color: var(--sws-on-danger); background: var(--sws-danger); border-color: var(--sws-danger); }
+.btn-danger:active,
+.btn-danger.active { color: var(--sws-on-danger); background: var(--sws-danger); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.25); }
+
+.btn-link {
+  color: var(--sws-accent);
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.btn-link:hover { color: var(--sws-accent-strong); background: transparent; text-decoration-thickness: 2px; }
+.btn-link:active { background: transparent; }
+
+.btn-sm { min-height: 2rem; padding: 0.1875rem 0.75rem; font-size: 0.875rem; border-radius: var(--sws-radius-sm); }
+.btn-lg { min-height: 3rem; padding: 0.6875rem 1.5rem; font-size: 1.125rem; }
+.btn-block { display: flex; width: 100%; }
+.btn-block + .btn-block { margin-top: var(--sws-space-2); }
+
+/* Unavailable: dimmed, never removed (HIG pp. 11, 207) */
+.btn:disabled,
+.btn.disabled,
+fieldset:disabled .btn {
+  opacity: 0.45;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* Button rows: actions sit at the end, the default action last (HIG p. 196) */
+.btn-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sws-space-2);
+  align-items: center;
+}
+.btn-toolbar > .pull-left { margin-right: auto; float: none; }
+
+.btn-group { display: inline-flex; vertical-align: middle; }
+.btn-group > .btn + .btn { margin-left: -1px; }
+.btn-group > .btn:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.btn-group > .btn:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.btn-group > .btn:hover,
+.btn-group > .btn:focus-visible,
+.btn-group > .btn.active { position: relative; z-index: 1; }
+
+/* Forms */
+
+fieldset { min-width: 0; margin: 0 0 var(--sws-space-5); padding: 0; border: 0; }
+legend {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--sws-space-3);
+  padding: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+label,
+.control-label {
+  display: inline-block;
+  margin-bottom: var(--sws-space-1);
+  font-weight: 500;
+}
+
+.form-group { margin-bottom: var(--sws-space-4); }
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.4375rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--sws-text);
+  background: var(--sws-bg);
+  border: 1px solid var(--sws-border);
+  border-radius: var(--sws-radius);
+  transition: border-color var(--sws-speed), box-shadow var(--sws-speed);
+}
+.form-control::placeholder { color: var(--sws-text-muted); opacity: 1; }
+.form-control:focus {
+  outline: none;
+  border-color: var(--sws-focus);
+  box-shadow: 0 0 0 3px var(--sws-accent-tint);
+}
+textarea.form-control { min-height: 6rem; resize: vertical; }
+select.form-control { cursor: pointer; }
+
+.form-control:disabled,
+.form-control[readonly] {
+  color: var(--sws-text-muted);
+  background: var(--sws-bg-alt);
+}
+.form-control:disabled { opacity: 0.7; }
+
+.input-sm { min-height: 2rem; padding: 0.1875rem 0.5rem; font-size: 0.875rem; border-radius: var(--sws-radius-sm); }
+.input-lg { min-height: 3rem; padding: 0.6875rem 1rem; font-size: 1.125rem; }
+
+/* Help text: say what the field wants, and when it's wrong, how to fix it
+   (HIG pp. 199, 310) */
+.help-block {
+  display: block;
+  margin-top: var(--sws-space-1);
+  font-size: 0.875rem;
+  color: var(--sws-text-muted);
+}
+
+/* Checkboxes and radios: native controls, accent colored. Click the label
+   too (HIG p. 210). Group them in a fieldset with a legend (HIG pp. 211-212). */
+.checkbox,
+.radio {
+  display: block;
+  margin-bottom: var(--sws-space-2);
+}
+.checkbox label,
+.radio label,
+label.checkbox-inline,
+label.radio-inline {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--sws-space-2);
+  margin: 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+.checkbox-inline,
+.radio-inline { margin-right: var(--sws-space-4); }
+
+input[type="checkbox"],
+input[type="radio"] {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.1875rem 0 0;
+  accent-color: var(--sws-accent);
+  cursor: pointer;
+}
+
+input[type="range"] { width: 100%; accent-color: var(--sws-accent); }
+
+.checkbox.disabled label,
+.radio.disabled label,
+fieldset:disabled .checkbox label,
+fieldset:disabled .radio label { color: var(--sws-text-muted); cursor: default; }
+
+/* Validation: color plus words. Always fill .help-block with the reason
+   (HIG p. 263). aria-invalid works without the wrapper class. */
+.has-error .control-label,
+.has-error .help-block { color: var(--sws-danger); }
+.has-error .form-control,
+.form-control[aria-invalid="true"] { border-color: var(--sws-danger); box-shadow: inset 0 0 0 1px var(--sws-danger); }
+.has-error .form-control:focus,
+.form-control[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px var(--sws-danger-tint); }
+.has-error .help-block::before { content: "\26A0\FE0E\00a0"; }
+
+.has-success .form-control { border-color: var(--sws-success); }
+.has-success .help-block { color: var(--sws-success); }
+
+/* Inline forms: fields in one row from sm up */
+@media (min-width: 768px) {
+  .form-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sws-space-2) var(--sws-space-3);
+  }
+  .form-inline .form-group { display: flex; align-items: center; gap: var(--sws-space-2); margin: 0; }
+  .form-inline .form-control { display: inline-block; width: auto; }
+  .form-inline .control-label { margin: 0; }
+  .form-inline .checkbox,
+  .form-inline .radio { margin: 0; }
+}
+
+/* Input groups: text or a button joined to a field */
+.input-group { display: flex; align-items: stretch; width: 100%; }
+.input-group > .form-control { flex: 1 1 auto; width: 1%; min-width: 0; }
+.input-group-addon,
+.input-group-btn > .btn { white-space: nowrap; }
+.input-group-addon {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  color: var(--sws-text-muted);
+  background: var(--sws-bg-alt);
+  border: 1px solid var(--sws-border);
+  border-radius: var(--sws-radius);
+}
+.input-group-btn { display: flex; }
+.input-group > :not(:first-child) { margin-left: -1px; }
+.input-group > :not(:first-child),
+.input-group > :not(:first-child) > .btn { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.input-group > :not(:last-child),
+.input-group > :not(:last-child) > .btn { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.input-group > .form-control:focus { position: relative; z-index: 1; }
+
+/* Tables */
+
+table { border-collapse: collapse; border-spacing: 0; }
+caption { padding: var(--sws-space-2) 0; color: var(--sws-text-muted); text-align: left; caption-side: bottom; }
+th { text-align: left; font-weight: 600; }
+
+.table { width: 100%; max-width: 100%; }
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+  padding: var(--sws-space-2) var(--sws-space-3);
+  vertical-align: top;
+  border-top: 1px solid var(--sws-divider);
+}
+.table > thead > tr > th {
+  vertical-align: bottom;
+  border-top: 0;
+  border-bottom: 2px solid var(--sws-divider);
+  font-size: 0.875rem;
+  color: var(--sws-text-muted);
+}
+.table > thead:first-child > tr:first-child > th { border-top: 0; }
+.table > thead + tbody > tr:first-child > td,
+.table > thead + tbody > tr:first-child > th { border-top: 0; }
+
+.table-condensed > thead > tr > th,
+.table-condensed > tbody > tr > th,
+.table-condensed > tbody > tr > td { padding: var(--sws-space-1) var(--sws-space-2); }
+
+.table-bordered { border: 1px solid var(--sws-divider); }
+.table-bordered > thead > tr > th,
+.table-bordered > tbody > tr > th,
+.table-bordered > tbody > tr > td,
+.table-bordered > tfoot > tr > td { border: 1px solid var(--sws-divider); }
+
+.table-striped > tbody > tr:nth-of-type(odd) { background: var(--sws-bg-alt); }
+.table-hover > tbody > tr:hover { background: var(--sws-accent-tint); }
+
+/* Row states: tint plus a bar at the start of the row, so it isn't color alone */
+.table > tbody > tr.active   > * { background: var(--sws-bg-sunken); }
+.table > tbody > tr.success  > * { background: var(--sws-success-tint); }
+.table > tbody > tr.warning  > * { background: var(--sws-caution-tint); }
+.table > tbody > tr.danger   > * { background: var(--sws-danger-tint); }
+.table > tbody > tr.success  > :first-child { box-shadow: inset 3px 0 var(--sws-success); }
+.table > tbody > tr.warning  > :first-child { box-shadow: inset 3px 0 var(--sws-caution); }
+.table > tbody > tr.danger   > :first-child { box-shadow: inset 3px 0 var(--sws-danger); }
+
+.table-responsive { overflow-x: auto; margin-bottom: var(--sws-space-4); }
+.table-responsive > .table { margin-bottom: 0; }
+
+.table .numeric,
+.table td.text-right { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Navigation: nav, tabs, pills, navbar, dropdown, breadcrumb, pagination.
+   Unavailable items stay visible and dimmed (HIG p. 11). */
+
+.nav { display: flex; flex-wrap: wrap; margin: 0 0 var(--sws-space-4); padding: 0; list-style: none; }
+.nav > li > a {
+  display: block;
+  padding: var(--sws-space-2) var(--sws-space-4);
+  color: var(--sws-text);
+  text-decoration: none;
+  border-radius: var(--sws-radius);
+}
+.nav > li > a:hover { background: var(--sws-bg-alt); }
+.nav > li.disabled > a,
+.nav > li > a[aria-disabled="true"] { color: var(--sws-text-muted); opacity: 0.6; pointer-events: none; }
+
+/* Tabs: the active tab joins the content below it */
+.nav-tabs { gap: var(--sws-space-1); border-bottom: 1px solid var(--sws-divider); }
+.nav-tabs > li > a { margin-bottom: -1px; border: 1px solid transparent; border-radius: var(--sws-radius) var(--sws-radius) 0 0; }
+.nav-tabs > li > a:hover { border-color: var(--sws-bg-alt) var(--sws-bg-alt) var(--sws-divider); }
+.nav-tabs > li.active > a,
+.nav-tabs > li > a[aria-selected="true"] {
+  font-weight: 600;
+  background: var(--sws-bg);
+  border-color: var(--sws-divider) var(--sws-divider) var(--sws-bg);
+}
+
+.nav-pills { gap: var(--sws-space-1); }
+.nav-pills > li.active > a,
+.nav-pills > li > a[aria-current] { font-weight: 600; color: var(--sws-on-accent); background: var(--sws-accent); }
+
+.nav-stacked { flex-direction: column; }
+
+.tab-content > .tab-pane { display: none; }
+.tab-content > .active { display: block; }
+
+/* Navbar */
+.navbar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 3.5rem;
+  margin-bottom: var(--sws-space-5);
+  background: var(--sws-bg);
+  border-bottom: 1px solid var(--sws-divider);
+}
+.navbar > .container,
+.navbar > .container-fluid { display: flex; flex-wrap: wrap; align-items: center; }
+.navbar-static-top { margin-bottom: 0; }
+.navbar-fixed-top { position: sticky; top: 0; z-index: 1030; }
+/* Inverse: a dark-scheme island. Every token inside resolves to its dark value. */
+.navbar-inverse { color-scheme: dark; color: var(--sws-text); background: var(--sws-bg-alt); border-color: var(--sws-bg-alt); }
+
+.navbar-header { display: flex; align-items: center; justify-content: space-between; flex: 1 0 100%; }
+.navbar-brand {
+  padding: var(--sws-space-3) 0;
+  margin-right: var(--sws-space-5);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--sws-text);
+  text-decoration: none;
+}
+.navbar-brand:hover { color: var(--sws-text); }
+
+/* Menu toggle: labelled with a word, not just three lines (HIG p. 228) */
+.navbar-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sws-space-2);
+  padding: var(--sws-space-1) var(--sws-space-3);
+  font-size: 0.875rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--sws-border);
+  border-radius: var(--sws-radius);
+  cursor: pointer;
+}
+.navbar-toggle .icon-bar { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 1px; }
+.navbar-toggle .icon-bar + .icon-bar { margin-top: 3px; }
+.navbar-toggle .icon-bars { display: inline-block; }
+
+.navbar-collapse { flex-basis: 100%; }
+.collapse { display: none; }
+.collapse.in { display: block; }
+
+.navbar-nav { display: flex; flex-direction: column; margin: 0; padding: var(--sws-space-2) 0; list-style: none; }
+.navbar-nav > li > a {
+  display: block;
+  padding: var(--sws-space-2) var(--sws-space-3);
+  color: var(--sws-text);
+  text-decoration: none;
+  border-radius: var(--sws-radius);
+}
+.navbar-nav > li > a:hover { background: var(--sws-bg-alt); }
+.navbar-nav > li.active > a,
+.navbar-nav > li > a[aria-current] { font-weight: 600; box-shadow: inset 0 -2px currentColor; border-radius: 0; }
+.navbar-nav > li.disabled > a { opacity: 0.5; pointer-events: none; }
+.navbar-text { margin: 0; padding: var(--sws-space-2) 0; color: var(--sws-text-muted); }
+
+@media (min-width: 768px) {
+  .navbar-header { flex: 0 0 auto; }
+  .navbar-toggle { display: none; }
+  .navbar-collapse.collapse { display: flex !important; flex: 1 1 auto; flex-basis: auto; align-items: center; }
+  .navbar-nav { flex-direction: row; gap: var(--sws-space-1); padding: 0; }
+  .navbar-right { margin-left: auto; }
+}
+
+/* Dropdown: <details class="dropdown"><summary class="btn">…</summary><ul class="dropdown-menu">
+   Opens as wide as its trigger or wider (HIG p. 89). sws.js closes it on
+   outside click and Escape. */
+.dropdown { position: relative; display: inline-block; }
+.dropdown > summary { list-style: none; }
+.dropdown > summary::-webkit-details-marker { display: none; }
+.dropdown > summary::after {
+  content: "";
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.15em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.15em) rotate(45deg);
+}
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1000;
+  min-width: max(100%, 10rem);
+  margin: 0;
+  padding: var(--sws-space-1);
+  list-style: none;
+  background: var(--sws-bg);
+  border: 1px solid var(--sws-divider);
+  border-radius: var(--sws-radius);
+  box-shadow: var(--sws-shadow);
+}
+.dropdown-menu-right { left: auto; right: 0; }
+.dropdown-menu > li > a,
+.dropdown-menu > li > button {
+  display: block;
+  width: 100%;
+  padding: var(--sws-space-1) var(--sws-space-3);
+  color: var(--sws-text);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: var(--sws-radius-sm);
+  cursor: pointer;
+}
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > button:hover,
+.dropdown-menu > li > a:focus-visible { color: var(--sws-on-accent); background: var(--sws-accent); outline: none; }
+.dropdown-menu > li.disabled > a,
+.dropdown-menu > li > button:disabled { color: var(--sws-text-muted); background: none; opacity: 0.6; pointer-events: none; }
+.dropdown-menu > .divider { height: 1px; margin: var(--sws-space-1) 0; background: var(--sws-divider); }
+.dropdown-header { padding: var(--sws-space-1) var(--sws-space-3); font-size: 0.8125rem; color: var(--sws-text-muted); }
+.navbar .dropdown-menu { position: static; box-shadow: none; border: 0; }
+@media (min-width: 768px) {
+  .navbar .dropdown-menu { position: absolute; box-shadow: var(--sws-shadow); border: 1px solid var(--sws-divider); }
+}
+
+/* Breadcrumb */
+.breadcrumb { display: flex; flex-wrap: wrap; padding: 0; list-style: none; font-size: 0.875rem; }
+.breadcrumb > li + li::before { content: "/"; padding: 0 var(--sws-space-2); color: var(--sws-text-muted); }
+.breadcrumb > .active { color: var(--sws-text-muted); }
+
+/* Pagination */
+.pagination { display: flex; flex-wrap: wrap; gap: var(--sws-space-1); padding: 0; list-style: none; }
+.pagination > li > a,
+.pagination > li > span {
+  display: block;
+  min-width: 2.5rem;
+  padding: var(--sws-space-2) var(--sws-space-3);
+  text-align: center;
+  color: var(--sws-text);
+  text-decoration: none;
+  border: 1px solid var(--sws-divider);
+  border-radius: var(--sws-radius);
+}
+.pagination > li > a:hover { background: var(--sws-bg-alt); }
+.pagination > .active > a,
+.pagination > .active > span { font-weight: 600; color: var(--sws-on-accent); background: var(--sws-accent); border-color: var(--sws-accent); }
+.pagination > .disabled > a,
+.pagination > .disabled > span { color: var(--sws-text-muted); opacity: 0.6; pointer-events: none; }
+
+/* Alerts, labels, badges
+   Three alert kinds from the HIG, each with its own shape so it never relies
+   on color alone (HIG pp. 195-196, 263):
+     .alert-info    note     circle       useful, no threat
+     .alert-warning caution  triangle     possible loss; act with care
+     .alert-danger  stop     octagon      can't be done; says why and what to do
+     .alert-success done     check
+   Write the message as: what happened, why, what the user can do (HIG pp. 310-311). */
+
+.alert {
+  --sws-alert-color: var(--sws-text-muted);
+  --sws-alert-tint: var(--sws-bg-alt);
+  --sws-alert-icon: none;
+  position: relative;
+  margin-bottom: var(--sws-space-4);
+  padding: var(--sws-space-3) var(--sws-space-4) var(--sws-space-3) 2.75rem;
+  background: var(--sws-alert-tint);
+  border: 1px solid color-mix(in srgb, var(--sws-alert-color) 35%, transparent);
+  border-radius: var(--sws-radius);
+}
+.alert::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--sws-space-3) + 0.1875rem);
+  left: var(--sws-space-4);
+  width: 1.125rem;
+  height: 1.125rem;
+  background: var(--sws-alert-color);
+  -webkit-mask: var(--sws-alert-icon) center / contain no-repeat;
+  mask: var(--sws-alert-icon) center / contain no-repeat;
+}
+.alert > :last-child { margin-bottom: 0; }
+.alert h4, .alert .alert-heading { margin: 0 0 var(--sws-space-1); font-size: 1rem; }
+.alert .alert-link { font-weight: 600; color: inherit; }
+
+.alert-info {
+  --sws-alert-color: var(--sws-accent);
+  --sws-alert-tint: var(--sws-accent-tint);
+  --sws-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Zm1 7H7v5h2V7Zm-1-4a1.2 1.2 0 1 0 0 2.4A1.2 1.2 0 0 0 8 3Z'/%3E%3C/svg%3E");
+}
+.alert-warning {
+  --sws-alert-color: var(--sws-caution);
+  --sws-alert-tint: var(--sws-caution-tint);
+  --sws-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8.9.6a1 1 0 0 0-1.8 0L.1 14a1 1 0 0 0 .9 1.5h14a1 1 0 0 0 .9-1.5L8.9.6ZM9 13H7v-2h2v2Zm0-3H7V5h2v5Z'/%3E%3C/svg%3E");
+}
+.alert-danger {
+  --sws-alert-color: var(--sws-danger);
+  --sws-alert-tint: var(--sws-danger-tint);
+  --sws-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M4.7 0h6.6L16 4.7v6.6L11.3 16H4.7L0 11.3V4.7L4.7 0Zm.6 3.9L3.9 5.3 6.6 8l-2.7 2.7 1.4 1.4L8 9.4l2.7 2.7 1.4-1.4L9.4 8l2.7-2.7-1.4-1.4L8 6.6 5.3 3.9Z'/%3E%3C/svg%3E");
+}
+.alert-success {
+  --sws-alert-color: var(--sws-success);
+  --sws-alert-tint: var(--sws-success-tint);
+  --sws-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Zm3.3 4.6L7 8.9 4.7 6.6 3.3 8 7 11.7 12.7 6l-1.4-1.4Z'/%3E%3C/svg%3E");
+}
+
+.alert-dismissible { padding-right: 3rem; }
+.close {
+  position: absolute;
+  top: var(--sws-space-2);
+  right: var(--sws-space-2);
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--sws-text-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--sws-radius-sm);
+  cursor: pointer;
+}
+.close:hover { color: var(--sws-text); background: color-mix(in srgb, currentColor 10%, transparent); }
+
+/* Labels: short words, so the text carries the meaning and color supports it */
+.label {
+  display: inline-block;
+  padding: 0.125em 0.5em;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.4;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+  color: var(--sws-text);
+  background: var(--sws-bg-sunken);
+  border-radius: var(--sws-radius-sm);
+}
+.label-primary { color: var(--sws-accent);  background: var(--sws-accent-tint); }
+.label-info    { color: var(--sws-accent);  background: var(--sws-accent-tint); }
+.label-success { color: var(--sws-success); background: var(--sws-success-tint); }
+.label-warning { color: var(--sws-caution); background: var(--sws-caution-tint); }
+.label-danger  { color: var(--sws-danger);  background: var(--sws-danger-tint); }
+
+.badge {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0.125em 0.45em;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  vertical-align: 0.1em;
+  color: var(--sws-bg);
+  background: var(--sws-text-muted);
+  border-radius: 999px;
+}
+.btn .badge { color: inherit; background: color-mix(in srgb, currentColor 15%, transparent); }
+.btn-primary .badge { color: var(--sws-accent); background: var(--sws-on-accent); }
+
+/* Panels and wells */
+
+.panel {
+  margin-bottom: var(--sws-space-5);
+  background: var(--sws-bg);
+  border: 1px solid var(--sws-divider);
+  border-radius: var(--sws-radius);
+}
+.panel-heading {
+  padding: var(--sws-space-3) var(--sws-space-4);
+  border-bottom: 1px solid var(--sws-divider);
+}
+.panel-title { margin: 0; font-size: 1rem; font-weight: 600; }
+.panel-body { padding: var(--sws-space-4); }
+.panel-body > :last-child { margin-bottom: 0; }
+.panel-footer {
+  padding: var(--sws-space-3) var(--sws-space-4);
+  background: var(--sws-bg-alt);
+  border-top: 1px solid var(--sws-divider);
+  border-radius: 0 0 var(--sws-radius) var(--sws-radius);
+}
+.panel > .table,
+.panel > .table-responsive { margin-bottom: 0; }
+.panel > .table > :is(thead, tbody) > tr > :first-child { padding-left: var(--sws-space-4); }
+.panel > .table > :is(thead, tbody) > tr > :last-child { padding-right: var(--sws-space-4); }
+
+.panel-primary { border-color: var(--sws-accent); }
+.panel-primary > .panel-heading { color: var(--sws-on-accent); background: var(--sws-accent); border-color: var(--sws-accent); }
+
+.well {
+  margin-bottom: var(--sws-space-5);
+  padding: var(--sws-space-4);
+  background: var(--sws-bg-alt);
+  border-radius: var(--sws-radius);
+}
+.well > :last-child { margin-bottom: 0; }
+
+/* Modal: a native <dialog>.
+     <dialog class="modal" id="m" aria-labelledby="m-title">
+       <form method="dialog">
+         <div class="modal-header"><h2 class="modal-title" id="m-title">…</h2></div>
+         <div class="modal-body">…</div>
+         <div class="modal-footer">
+           <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+           <button class="btn btn-primary" value="save">Save</button>
+         </div>
+       </form>
+     </dialog>
+   Make the default action the only submit button, so Return in any field
+   triggers it; other buttons are type="button" data-dismiss="modal".
+   Escape is Cancel (HIG p. 206). There is no close box: it closes by its buttons,
+   like the HIG's movable modal dialog (p. 186). A click outside does nothing, so work is never thrown
+   away by accident (HIG p. 10). */
+
+.modal {
+  /* One-fifth of the free space above, the rest below (HIG p. 150) */
+  position: fixed;
+  inset: 20% 0 auto;
+  transform: translateY(-20%);
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: 0 auto;
+  padding: 0;
+  overflow: auto;
+  color: var(--sws-text);
+  background: var(--sws-bg);
+  border: 1px solid var(--sws-divider);
+  border-radius: calc(var(--sws-radius) * 2);
+  box-shadow: var(--sws-shadow-lg);
+}
+.modal::backdrop { background: rgb(0 0 0 / 0.4); }
+.modal-sm { width: min(22rem, calc(100% - 2rem)); }
+.modal-lg { width: min(48rem, calc(100% - 2rem)); }
+
+.modal-header { position: relative; padding: var(--sws-space-4) var(--sws-space-5) 0; }
+.modal-title { margin: 0; font-size: 1.125rem; font-weight: 600; }
+.modal-body { padding: var(--sws-space-3) var(--sws-space-5); }
+.modal-body > :last-child { margin-bottom: 0; }
+
+/* Buttons at the end, the action last with Cancel to its left. A destructive
+   choice such as "Don't Save" goes .pull-left, away from the others (HIG pp. 196, 201). */
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sws-space-2);
+  padding: var(--sws-space-3) var(--sws-space-5) var(--sws-space-5);
+}
+.modal-footer > .pull-left { float: none; margin-right: auto; }
+
+/* Utilities */
+
+.pull-left  { float: left !important; }
+.pull-right { float: right !important; }
+.center-block { display: block; margin-inline: auto; }
+.clearfix::after { content: ""; display: table; clear: both; }
+
+.show      { display: block !important; }
+.hidden    { display: none !important; }
+.invisible { visibility: hidden; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.sr-only-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+.img-responsive { display: block; max-width: 100%; height: auto; }
+.img-rounded    { border-radius: var(--sws-radius); }
+.img-circle     { border-radius: 50%; }
+
+@media (max-width: 767.98px)                          { .hidden-xs { display: none !important; } }
+@media (min-width: 768px) and (max-width: 991.98px)   { .hidden-sm { display: none !important; } }
+@media (min-width: 992px) and (max-width: 1199.98px)  { .hidden-md { display: none !important; } }
+@media (min-width: 1200px)                            { .hidden-lg { display: none !important; } }
+
+@media print { .hidden-print { display: none !important; } }
+

@@ -1,0 +1,108 @@
+/* Alerts, labels, badges
+   Three alert kinds from the HIG, each with its own shape so it never relies
+   on color alone (HIG pp. 195-196, 263):
+     .alert-info    note     circle       useful, no threat
+     .alert-warning caution  triangle     possible loss; act with care
+     .alert-danger  stop     octagon      can't be done; says why and what to do
+     .alert-success done     check
+   Write the message as: what happened, why, what the user can do (HIG pp. 310-311). */
+
+.alert {
+  --sws-alert-color: var(--sws-text-muted);
+  --sws-alert-tint: var(--sws-bg-alt);
+  --sws-alert-icon: none;
+  position: relative;
+  margin-bottom: var(--sws-space-4);
+  padding: var(--sws-space-3) var(--sws-space-4) var(--sws-space-3) 2.75rem;
+  background: var(--sws-alert-tint);
+  border: 1px solid color-mix(in srgb, var(--sws-alert-color) 35%, transparent);
+  border-radius: var(--sws-radius);
+}
+.alert::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--sws-space-3) + 0.1875rem);
+  left: var(--sws-space-4);
+  width: 1.125rem;
+  height: 1.125rem;
+  background: var(--sws-alert-color);
+  -webkit-mask: var(--sws-alert-icon) center / contain no-repeat;
+  mask: var(--sws-alert-icon) center / contain no-repeat;
+}
+.alert > :last-child { margin-bottom: 0; }
+.alert h4, .alert .alert-heading { margin: 0 0 var(--sws-space-1); font-size: 1rem; }
+.alert .alert-link { font-weight: 600; color: inherit; }
+
+.alert-info {
+  --sws-alert-color: var(--sws-accent);
+  --sws-alert-tint: var(--sws-accent-tint);
+  --sws-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Zm1 7H7v5h2V7Zm-1-4a1.2 1.2 0 1 0 0 2.4A1.2 1.2 0 0 0 8 3Z'/%3E%3C/svg%3E");
+}
+.alert-warning {
+  --sws-alert-color: var(--sws-caution);
+  --sws-alert-tint: var(--sws-caution-tint);
+  --sws-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8.9.6a1 1 0 0 0-1.8 0L.1 14a1 1 0 0 0 .9 1.5h14a1 1 0 0 0 .9-1.5L8.9.6ZM9 13H7v-2h2v2Zm0-3H7V5h2v5Z'/%3E%3C/svg%3E");
+}
+.alert-danger {
+  --sws-alert-color: var(--sws-danger);
+  --sws-alert-tint: var(--sws-danger-tint);
+  --sws-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M4.7 0h6.6L16 4.7v6.6L11.3 16H4.7L0 11.3V4.7L4.7 0Zm.6 3.9L3.9 5.3 6.6 8l-2.7 2.7 1.4 1.4L8 9.4l2.7 2.7 1.4-1.4L9.4 8l2.7-2.7-1.4-1.4L8 6.6 5.3 3.9Z'/%3E%3C/svg%3E");
+}
+.alert-success {
+  --sws-alert-color: var(--sws-success);
+  --sws-alert-tint: var(--sws-success-tint);
+  --sws-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Zm3.3 4.6L7 8.9 4.7 6.6 3.3 8 7 11.7 12.7 6l-1.4-1.4Z'/%3E%3C/svg%3E");
+}
+
+.alert-dismissible { padding-right: 3rem; }
+.close {
+  position: absolute;
+  top: var(--sws-space-2);
+  right: var(--sws-space-2);
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--sws-text-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--sws-radius-sm);
+  cursor: pointer;
+}
+.close:hover { color: var(--sws-text); background: color-mix(in srgb, currentColor 10%, transparent); }
+
+/* Labels: short words, so the text carries the meaning and color supports it */
+.label {
+  display: inline-block;
+  padding: 0.125em 0.5em;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.4;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+  color: var(--sws-text);
+  background: var(--sws-bg-sunken);
+  border-radius: var(--sws-radius-sm);
+}
+.label-primary { color: var(--sws-accent);  background: var(--sws-accent-tint); }
+.label-info    { color: var(--sws-accent);  background: var(--sws-accent-tint); }
+.label-success { color: var(--sws-success); background: var(--sws-success-tint); }
+.label-warning { color: var(--sws-caution); background: var(--sws-caution-tint); }
+.label-danger  { color: var(--sws-danger);  background: var(--sws-danger-tint); }
+
+.badge {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0.125em 0.45em;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  vertical-align: 0.1em;
+  color: var(--sws-bg);
+  background: var(--sws-text-muted);
+  border-radius: 999px;
+}
+.btn .badge { color: inherit; background: color-mix(in srgb, currentColor 15%, transparent); }
+.btn-primary .badge { color: var(--sws-accent); background: var(--sws-on-accent); }

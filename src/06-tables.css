@@ -1,0 +1,55 @@
+/* Tables */
+
+table { border-collapse: collapse; border-spacing: 0; }
+caption { padding: var(--sws-space-2) 0; color: var(--sws-text-muted); text-align: left; caption-side: bottom; }
+th { text-align: left; font-weight: 600; }
+
+.table { width: 100%; max-width: 100%; }
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+  padding: var(--sws-space-2) var(--sws-space-3);
+  vertical-align: top;
+  border-top: 1px solid var(--sws-divider);
+}
+.table > thead > tr > th {
+  vertical-align: bottom;
+  border-top: 0;
+  border-bottom: 2px solid var(--sws-divider);
+  font-size: 0.875rem;
+  color: var(--sws-text-muted);
+}
+.table > thead:first-child > tr:first-child > th { border-top: 0; }
+.table > thead + tbody > tr:first-child > td,
+.table > thead + tbody > tr:first-child > th { border-top: 0; }
+
+.table-condensed > thead > tr > th,
+.table-condensed > tbody > tr > th,
+.table-condensed > tbody > tr > td { padding: var(--sws-space-1) var(--sws-space-2); }
+
+.table-bordered { border: 1px solid var(--sws-divider); }
+.table-bordered > thead > tr > th,
+.table-bordered > tbody > tr > th,
+.table-bordered > tbody > tr > td,
+.table-bordered > tfoot > tr > td { border: 1px solid var(--sws-divider); }
+
+.table-striped > tbody > tr:nth-of-type(odd) { background: var(--sws-bg-alt); }
+.table-hover > tbody > tr:hover { background: var(--sws-accent-tint); }
+
+/* Row states: tint plus a bar at the start of the row, so it isn't color alone */
+.table > tbody > tr.active   > * { background: var(--sws-bg-sunken); }
+.table > tbody > tr.success  > * { background: var(--sws-success-tint); }
+.table > tbody > tr.warning  > * { background: var(--sws-caution-tint); }
+.table > tbody > tr.danger   > * { background: var(--sws-danger-tint); }
+.table > tbody > tr.success  > :first-child { box-shadow: inset 3px 0 var(--sws-success); }
+.table > tbody > tr.warning  > :first-child { box-shadow: inset 3px 0 var(--sws-caution); }
+.table > tbody > tr.danger   > :first-child { box-shadow: inset 3px 0 var(--sws-danger); }
+
+.table-responsive { overflow-x: auto; margin-bottom: var(--sws-space-4); }
+.table-responsive > .table { margin-bottom: 0; }
+
+.table .numeric,
+.table td.text-right { text-align: right; font-variant-numeric: tabular-nums; }

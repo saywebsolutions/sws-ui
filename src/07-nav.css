@@ -1,0 +1,186 @@
+/* Navigation: nav, tabs, pills, navbar, dropdown, breadcrumb, pagination.
+   Unavailable items stay visible and dimmed (HIG p. 11). */
+
+.nav { display: flex; flex-wrap: wrap; margin: 0 0 var(--sws-space-4); padding: 0; list-style: none; }
+.nav > li > a {
+  display: block;
+  padding: var(--sws-space-2) var(--sws-space-4);
+  color: var(--sws-text);
+  text-decoration: none;
+  border-radius: var(--sws-radius);
+}
+.nav > li > a:hover { background: var(--sws-bg-alt); }
+.nav > li.disabled > a,
+.nav > li > a[aria-disabled="true"] { color: var(--sws-text-muted); opacity: 0.6; pointer-events: none; }
+
+/* Tabs: the active tab joins the content below it */
+.nav-tabs { gap: var(--sws-space-1); border-bottom: 1px solid var(--sws-divider); }
+.nav-tabs > li > a { margin-bottom: -1px; border: 1px solid transparent; border-radius: var(--sws-radius) var(--sws-radius) 0 0; }
+.nav-tabs > li > a:hover { border-color: var(--sws-bg-alt) var(--sws-bg-alt) var(--sws-divider); }
+.nav-tabs > li.active > a,
+.nav-tabs > li > a[aria-selected="true"] {
+  font-weight: 600;
+  background: var(--sws-bg);
+  border-color: var(--sws-divider) var(--sws-divider) var(--sws-bg);
+}
+
+.nav-pills { gap: var(--sws-space-1); }
+.nav-pills > li.active > a,
+.nav-pills > li > a[aria-current] { font-weight: 600; color: var(--sws-on-accent); background: var(--sws-accent); }
+
+.nav-stacked { flex-direction: column; }
+
+.tab-content > .tab-pane { display: none; }
+.tab-content > .active { display: block; }
+
+/* Navbar */
+.navbar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 3.5rem;
+  margin-bottom: var(--sws-space-5);
+  background: var(--sws-bg);
+  border-bottom: 1px solid var(--sws-divider);
+}
+.navbar > .container,
+.navbar > .container-fluid { display: flex; flex-wrap: wrap; align-items: center; }
+.navbar-static-top { margin-bottom: 0; }
+.navbar-fixed-top { position: sticky; top: 0; z-index: 1030; }
+/* Inverse: a dark-scheme island. Every token inside resolves to its dark value. */
+.navbar-inverse { color-scheme: dark; color: var(--sws-text); background: var(--sws-bg-alt); border-color: var(--sws-bg-alt); }
+
+.navbar-header { display: flex; align-items: center; justify-content: space-between; flex: 1 0 100%; }
+.navbar-brand {
+  padding: var(--sws-space-3) 0;
+  margin-right: var(--sws-space-5);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--sws-text);
+  text-decoration: none;
+}
+.navbar-brand:hover { color: var(--sws-text); }
+
+/* Menu toggle: labelled with a word, not just three lines (HIG p. 228) */
+.navbar-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sws-space-2);
+  padding: var(--sws-space-1) var(--sws-space-3);
+  font-size: 0.875rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--sws-border);
+  border-radius: var(--sws-radius);
+  cursor: pointer;
+}
+.navbar-toggle .icon-bar { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 1px; }
+.navbar-toggle .icon-bar + .icon-bar { margin-top: 3px; }
+.navbar-toggle .icon-bars { display: inline-block; }
+
+.navbar-collapse { flex-basis: 100%; }
+.collapse { display: none; }
+.collapse.in { display: block; }
+
+.navbar-nav { display: flex; flex-direction: column; margin: 0; padding: var(--sws-space-2) 0; list-style: none; }
+.navbar-nav > li > a {
+  display: block;
+  padding: var(--sws-space-2) var(--sws-space-3);
+  color: var(--sws-text);
+  text-decoration: none;
+  border-radius: var(--sws-radius);
+}
+.navbar-nav > li > a:hover { background: var(--sws-bg-alt); }
+.navbar-nav > li.active > a,
+.navbar-nav > li > a[aria-current] { font-weight: 600; box-shadow: inset 0 -2px currentColor; border-radius: 0; }
+.navbar-nav > li.disabled > a { opacity: 0.5; pointer-events: none; }
+.navbar-text { margin: 0; padding: var(--sws-space-2) 0; color: var(--sws-text-muted); }
+
+@media (min-width: 768px) {
+  .navbar-header { flex: 0 0 auto; }
+  .navbar-toggle { display: none; }
+  .navbar-collapse.collapse { display: flex !important; flex: 1 1 auto; flex-basis: auto; align-items: center; }
+  .navbar-nav { flex-direction: row; gap: var(--sws-space-1); padding: 0; }
+  .navbar-right { margin-left: auto; }
+}
+
+/* Dropdown: <details class="dropdown"><summary class="btn">…</summary><ul class="dropdown-menu">
+   Opens as wide as its trigger or wider (HIG p. 89). sws.js closes it on
+   outside click and Escape. */
+.dropdown { position: relative; display: inline-block; }
+.dropdown > summary { list-style: none; }
+.dropdown > summary::-webkit-details-marker { display: none; }
+.dropdown > summary::after {
+  content: "";
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.15em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.15em) rotate(45deg);
+}
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1000;
+  min-width: max(100%, 10rem);
+  margin: 0;
+  padding: var(--sws-space-1);
+  list-style: none;
+  background: var(--sws-bg);
+  border: 1px solid var(--sws-divider);
+  border-radius: var(--sws-radius);
+  box-shadow: var(--sws-shadow);
+}
+.dropdown-menu-right { left: auto; right: 0; }
+.dropdown-menu > li > a,
+.dropdown-menu > li > button {
+  display: block;
+  width: 100%;
+  padding: var(--sws-space-1) var(--sws-space-3);
+  color: var(--sws-text);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: var(--sws-radius-sm);
+  cursor: pointer;
+}
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > button:hover,
+.dropdown-menu > li > a:focus-visible { color: var(--sws-on-accent); background: var(--sws-accent); outline: none; }
+.dropdown-menu > li.disabled > a,
+.dropdown-menu > li > button:disabled { color: var(--sws-text-muted); background: none; opacity: 0.6; pointer-events: none; }
+.dropdown-menu > .divider { height: 1px; margin: var(--sws-space-1) 0; background: var(--sws-divider); }
+.dropdown-header { padding: var(--sws-space-1) var(--sws-space-3); font-size: 0.8125rem; color: var(--sws-text-muted); }
+.navbar .dropdown-menu { position: static; box-shadow: none; border: 0; }
+@media (min-width: 768px) {
+  .navbar .dropdown-menu { position: absolute; box-shadow: var(--sws-shadow); border: 1px solid var(--sws-divider); }
+}
+
+/* Breadcrumb */
+.breadcrumb { display: flex; flex-wrap: wrap; padding: 0; list-style: none; font-size: 0.875rem; }
+.breadcrumb > li + li::before { content: "/"; padding: 0 var(--sws-space-2); color: var(--sws-text-muted); }
+.breadcrumb > .active { color: var(--sws-text-muted); }
+
+/* Pagination */
+.pagination { display: flex; flex-wrap: wrap; gap: var(--sws-space-1); padding: 0; list-style: none; }
+.pagination > li > a,
+.pagination > li > span {
+  display: block;
+  min-width: 2.5rem;
+  padding: var(--sws-space-2) var(--sws-space-3);
+  text-align: center;
+  color: var(--sws-text);
+  text-decoration: none;
+  border: 1px solid var(--sws-divider);
+  border-radius: var(--sws-radius);
+}
+.pagination > li > a:hover { background: var(--sws-bg-alt); }
+.pagination > .active > a,
+.pagination > .active > span { font-weight: 600; color: var(--sws-on-accent); background: var(--sws-accent); border-color: var(--sws-accent); }
+.pagination > .disabled > a,
+.pagination > .disabled > span { color: var(--sws-text-muted); opacity: 0.6; pointer-events: none; }

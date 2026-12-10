@@ -1,0 +1,149 @@
+/* Forms */
+
+fieldset { min-width: 0; margin: 0 0 var(--sws-space-5); padding: 0; border: 0; }
+legend {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--sws-space-3);
+  padding: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+label,
+.control-label {
+  display: inline-block;
+  margin-bottom: var(--sws-space-1);
+  font-weight: 500;
+}
+
+.form-group { margin-bottom: var(--sws-space-4); }
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.4375rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--sws-text);
+  background: var(--sws-bg);
+  border: 1px solid var(--sws-border);
+  border-radius: var(--sws-radius);
+  transition: border-color var(--sws-speed), box-shadow var(--sws-speed);
+}
+.form-control::placeholder { color: var(--sws-text-muted); opacity: 1; }
+.form-control:focus {
+  outline: none;
+  border-color: var(--sws-focus);
+  box-shadow: 0 0 0 3px var(--sws-accent-tint);
+}
+textarea.form-control { min-height: 6rem; resize: vertical; }
+select.form-control { cursor: pointer; }
+
+.form-control:disabled,
+.form-control[readonly] {
+  color: var(--sws-text-muted);
+  background: var(--sws-bg-alt);
+}
+.form-control:disabled { opacity: 0.7; }
+
+.input-sm { min-height: 2rem; padding: 0.1875rem 0.5rem; font-size: 0.875rem; border-radius: var(--sws-radius-sm); }
+.input-lg { min-height: 3rem; padding: 0.6875rem 1rem; font-size: 1.125rem; }
+
+/* Help text: say what the field wants, and when it's wrong, how to fix it
+   (HIG pp. 199, 310) */
+.help-block {
+  display: block;
+  margin-top: var(--sws-space-1);
+  font-size: 0.875rem;
+  color: var(--sws-text-muted);
+}
+
+/* Checkboxes and radios: native controls, accent colored. Click the label
+   too (HIG p. 210). Group them in a fieldset with a legend (HIG pp. 211-212). */
+.checkbox,
+.radio {
+  display: block;
+  margin-bottom: var(--sws-space-2);
+}
+.checkbox label,
+.radio label,
+label.checkbox-inline,
+label.radio-inline {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--sws-space-2);
+  margin: 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+.checkbox-inline,
+.radio-inline { margin-right: var(--sws-space-4); }
+
+input[type="checkbox"],
+input[type="radio"] {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.1875rem 0 0;
+  accent-color: var(--sws-accent);
+  cursor: pointer;
+}
+
+input[type="range"] { width: 100%; accent-color: var(--sws-accent); }
+
+.checkbox.disabled label,
+.radio.disabled label,
+fieldset:disabled .checkbox label,
+fieldset:disabled .radio label { color: var(--sws-text-muted); cursor: default; }
+
+/* Validation: color plus words. Always fill .help-block with the reason
+   (HIG p. 263). aria-invalid works without the wrapper class. */
+.has-error .control-label,
+.has-error .help-block { color: var(--sws-danger); }
+.has-error .form-control,
+.form-control[aria-invalid="true"] { border-color: var(--sws-danger); box-shadow: inset 0 0 0 1px var(--sws-danger); }
+.has-error .form-control:focus,
+.form-control[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px var(--sws-danger-tint); }
+.has-error .help-block::before { content: "\26A0\FE0E\00a0"; }
+
+.has-success .form-control { border-color: var(--sws-success); }
+.has-success .help-block { color: var(--sws-success); }
+
+/* Inline forms: fields in one row from sm up */
+@media (min-width: 768px) {
+  .form-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sws-space-2) var(--sws-space-3);
+  }
+  .form-inline .form-group { display: flex; align-items: center; gap: var(--sws-space-2); margin: 0; }
+  .form-inline .form-control { display: inline-block; width: auto; }
+  .form-inline .control-label { margin: 0; }
+  .form-inline .checkbox,
+  .form-inline .radio { margin: 0; }
+}
+
+/* Input groups: text or a button joined to a field */
+.input-group { display: flex; align-items: stretch; width: 100%; }
+.input-group > .form-control { flex: 1 1 auto; width: 1%; min-width: 0; }
+.input-group-addon,
+.input-group-btn > .btn { white-space: nowrap; }
+.input-group-addon {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  color: var(--sws-text-muted);
+  background: var(--sws-bg-alt);
+  border: 1px solid var(--sws-border);
+  border-radius: var(--sws-radius);
+}
+.input-group-btn { display: flex; }
+.input-group > :not(:first-child) { margin-left: -1px; }
+.input-group > :not(:first-child),
+.input-group > :not(:first-child) > .btn { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.input-group > :not(:last-child),
+.input-group > :not(:last-child) > .btn { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.input-group > .form-control:focus { position: relative; z-index: 1; }

@@ -1,0 +1,109 @@
+/* Type */
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  margin: var(--sws-space-6) 0 var(--sws-space-3);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+h1, .h1 { font-size: 2.25rem; }
+h2, .h2 { font-size: 1.75rem; }
+h3, .h3 { font-size: 1.375rem; }
+h4, .h4 { font-size: 1.125rem; }
+h5, .h5 { font-size: 1rem; }
+h6, .h6 { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.04em; }
+h1:first-child, h2:first-child, h3:first-child,
+h4:first-child, h5:first-child, h6:first-child { margin-top: 0; }
+
+h1 small, h2 small, h3 small, h4 small, h5 small, h6 small,
+.h1 small, .h2 small, .h3 small, .h4 small, .h5 small, .h6 small {
+  font-weight: 400;
+  color: var(--sws-text-muted);
+}
+
+p, ul, ol, dl, blockquote, pre, table, figure { margin: 0 0 var(--sws-space-4); }
+
+.lead { font-size: 1.25rem; font-weight: 300; line-height: 1.45; }
+small, .small { font-size: 0.875em; }
+strong, b { font-weight: 600; }
+mark, .mark { padding: 0 0.2em; background: var(--sws-caution-tint); color: inherit; }
+abbr[title] { text-decoration: underline dotted; cursor: help; }
+
+a {
+  color: var(--sws-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover { color: var(--sws-accent-strong); text-decoration-thickness: 2px; }
+
+ul, ol { padding-left: 1.5em; }
+ul ul, ol ol, ul ol, ol ul { margin: 0; }
+.list-unstyled { padding-left: 0; list-style: none; }
+.list-inline { padding-left: 0; list-style: none; }
+.list-inline > li { display: inline-block; margin: 0 var(--sws-space-3) 0 0; }
+
+dt { font-weight: 600; }
+dd { margin: 0 0 var(--sws-space-2); }
+
+blockquote {
+  padding: var(--sws-space-1) var(--sws-space-4);
+  border-left: 3px solid var(--sws-divider);
+  color: var(--sws-text-muted);
+}
+blockquote footer { margin-top: var(--sws-space-2); font-size: 0.875em; }
+blockquote footer::before { content: "\2014\00a0"; }
+
+hr {
+  height: 0;
+  margin: var(--sws-space-6) 0;
+  border: 0;
+  border-top: 1px solid var(--sws-divider);
+}
+
+code, kbd, pre, samp { font-family: var(--sws-font-mono); font-size: 0.875em; }
+code {
+  padding: 0.1em 0.35em;
+  background: var(--sws-bg-alt);
+  border-radius: var(--sws-radius-sm);
+}
+kbd {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--sws-border);
+  border-bottom-width: 2px;
+  border-radius: var(--sws-radius-sm);
+  white-space: nowrap;
+}
+pre {
+  padding: var(--sws-space-4);
+  overflow: auto;
+  background: var(--sws-bg-alt);
+  border-radius: var(--sws-radius);
+  line-height: 1.45;
+}
+pre code { padding: 0; background: none; font-size: 1em; }
+
+.page-header {
+  margin: var(--sws-space-6) 0 var(--sws-space-5);
+  padding-bottom: var(--sws-space-3);
+  border-bottom: 1px solid var(--sws-divider);
+}
+.page-header h1 { margin: 0; }
+
+.text-left    { text-align: left; }
+.text-right   { text-align: right; }
+.text-center  { text-align: center; }
+.text-nowrap  { white-space: nowrap; }
+.text-muted   { color: var(--sws-text-muted); }
+.text-primary { color: var(--sws-accent); }
+.text-success { color: var(--sws-success); }
+.text-warning { color: var(--sws-caution); }
+.text-danger  { color: var(--sws-danger); }
+.text-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Truncate in the middle, keeping the end of a name (HIG p. 221):
+   <span class="text-middle"><span>Annual Report Fin</span><span>al v12.pdf</span></span> */
+.text-middle { display: flex; min-width: 0; max-width: 100%; }
+.text-middle > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text-middle > :last-child { flex-shrink: 0; white-space: pre; }

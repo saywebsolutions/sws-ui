@@ -1,0 +1,16 @@
+{
+  "name": "sws-ui",
+  "version": "0.1.0",
+  "description": "Say Web Solutions design system: a small, plain CSS take on Bootstrap 3, held to the 1992 Macintosh Human Interface Guidelines.",
+  "homepage": "https://github.com/saywebsolutions/sws-ui",
+  "repository": "github:saywebsolutions/sws-ui",
+  "license": "MIT",
+  "style": "dist/sws.css",
+  "main": "dist/sws.js",
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "engines": { "node": ">=18" }
+}

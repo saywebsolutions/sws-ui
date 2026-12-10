@@ -1,0 +1,45 @@
+/* Base: a small reset, then sensible defaults */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sws-font);
+  font-size: var(--sws-font-size);
+  line-height: var(--sws-line-height);
+  color: var(--sws-text);
+  background: var(--sws-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg, video, canvas { vertical-align: middle; }
+img, video { max-width: 100%; height: auto; }
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+/* One visible focus indicator, keyboard only (HIG pp. 25, 198) */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--sws-focus);
+  outline-offset: 2px;
+}
+
+::selection { background: var(--sws-accent-tint); }
+
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

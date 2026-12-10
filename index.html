@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sws-ui</title>
+<meta name="description" content="Say Web Solutions design system: Bootstrap 3 class names, plain CSS, held to the 1992 Macintosh Human Interface Guidelines.">
+<link rel="stylesheet" href="dist/sws.css">
+<script>
+  try { var t = localStorage.getItem('sws-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  /* Docs-only layout */
+  .doc-section { padding-top: 1rem; scroll-margin-top: 4.5rem; }
+  .doc-section + .doc-section { margin-top: 2.5rem; border-top: 1px solid var(--sws-divider); padding-top: 2.5rem; }
+  .example { margin-bottom: 1rem; padding: 1.25rem; border: 1px solid var(--sws-divider); border-radius: var(--sws-radius); }
+  .example > :last-child { margin-bottom: 0; }
+  .hig { font-size: 0.875rem; color: var(--sws-text-muted); }
+  .hig b { color: var(--sws-text); font-weight: 600; }
+  .grid-demo [class*="col-"] > div { padding: 0.5rem; margin-bottom: 0.75rem; font-size: 0.8125rem; text-align: center; background: var(--sws-bg-alt); border-radius: var(--sws-radius-sm); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 0.75rem; }
+  .swatch { border: 1px solid var(--sws-divider); border-radius: var(--sws-radius); overflow: hidden; font-size: 0.8125rem; }
+  .swatch span { display: block; height: 3rem; }
+  .swatch code { display: block; padding: 0.375rem 0.5rem; background: none; }
+  .hero { padding: 3rem 0 1rem; }
+  .hero h1 { font-size: 2.75rem; }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-fixed-top" aria-label="Main">
+  <div class="container">
+    <div class="navbar-header">
+      <a class="navbar-brand" href="#top">sws-ui</a>
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#nav-main" aria-expanded="false" aria-controls="nav-main">
+        <span class="icon-bars" aria-hidden="true"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></span>
+        Menu
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="nav-main">
+      <ul class="navbar-nav">
+        <li><a href="#start">Get Started</a></li>
+        <li><a href="#type">Components</a></li>
+        <li><a href="https://github.com/saywebsolutions/sws-ui/blob/main/HIG.md">HIG Notes</a></li>
+        <li><a href="https://github.com/saywebsolutions/sws-ui">GitHub</a></li>
+      </ul>
+      <div class="navbar-right btn-group" role="group" aria-label="Color theme">
+        <button type="button" class="btn btn-sm" data-theme-set="">Auto</button>
+        <button type="button" class="btn btn-sm" data-theme-set="light">Light</button>
+        <button type="button" class="btn btn-sm" data-theme-set="dark">Dark</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <h1>sws-ui</h1>
+    <p class="lead">The Say Web Solutions design system. Bootstrap 3 class names, plain modern CSS, and every decision held to the 1992 Macintosh Human Interface Guidelines.</p>
+    <p class="text-muted">v0.1.0 · 6.4 KB gzipped · no dependencies · light and dark</p>
+  </header>
+
+  <section class="doc-section" id="start">
+    <h2>Get Started</h2>
+    <p>Link the stylesheet. Add the script only if you use the navbar menu, modals, tabs, dismissible alerts or dropdowns.</p>
+<pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/saywebsolutions/sws-ui@v0.1.0/dist/sws.min.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/saywebsolutions/sws-ui@v0.1.0/dist/sws.js" defer&gt;&lt;/script&gt;</code></pre>
+    <p>Change the look by setting tokens on <code>:root</code>. Every color is a <code>light-dark()</code> pair:</p>
+<pre><code>:root {
+  --sws-accent: light-dark(#0b6e4f, #6fd3b0);
+  --sws-radius: 4px;
+}</code></pre>
+    <p>Force a theme with <code>&lt;html data-theme="light"&gt;</code> or <code>"dark"</code>. Without it, the visitor's system setting decides.</p>
+
+    <h3>Palette</h3>
+    <p class="hig">Few colors, one accent, neutral grays, status colors always paired with a shape or words. <b>HIG pp. 263–265.</b> A build check keeps every text pair at WCAG AA or better in both themes.</p>
+    <div class="swatches">
+      <div class="swatch"><span style="background:var(--sws-bg)"></span><code>bg</code></div>
+      <div class="swatch"><span style="background:var(--sws-bg-alt)"></span><code>bg-alt</code></div>
+      <div class="swatch"><span style="background:var(--sws-text)"></span><code>text</code></div>
+      <div class="swatch"><span style="background:var(--sws-text-muted)"></span><code>text-muted</code></div>
+      <div class="swatch"><span style="background:var(--sws-accent)"></span><code>accent</code></div>
+      <div class="swatch"><span style="background:var(--sws-success)"></span><code>success</code></div>
+      <div class="swatch"><span style="background:var(--sws-caution)"></span><code>caution</code></div>
+      <div class="swatch"><span style="background:var(--sws-danger)"></span><code>danger</code></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="type">
+    <h2>Type</h2>
+    <p class="hig">The system font, so pages feel native on each platform. <b>Consistency, HIG p. 8.</b></p>
+    <div class="example">
+      <h1>Heading 1 <small>with small</small></h1>
+      <h2>Heading 2</h2>
+      <h3>Heading 3</h3>
+      <h4>Heading 4</h4>
+      <p class="lead">A lead paragraph sets up the page in a sentence or two.</p>
+      <p>Body text with a <a href="#type">link</a>, <strong>strong</strong>, <code>code</code>, <kbd>⌘S</kbd> and <mark>marked</mark> words. <span class="text-muted">Muted text</span> for secondary detail.</p>
+      <blockquote><p>Simple graphics, few elements.</p><footer>HIG, p. 11</footer></blockquote>
+      <p>Names that end in a version keep their end when space runs out (<b>HIG p. 221</b>):</p>
+      <p style="max-width:14rem"><span class="text-middle"><span>Quarterly Report Final Draft</span><span> v12.pdf</span></span></p>
+    </div>
+  </section>
+
+  <section class="doc-section" id="grid">
+    <h2>Grid</h2>
+    <p>Bootstrap 3 grid: <code>.container</code>, <code>.row</code>, <code>.col-{xs,sm,md,lg}-{1–12}</code> and <code>-offset-</code>. Breakpoints 768, 992, 1200. Built on flexbox, so columns are equal height.</p>
+    <div class="example grid-demo">
+      <div class="row">
+        <div class="col-sm-4"><div>.col-sm-4</div></div>
+        <div class="col-sm-4"><div>.col-sm-4</div></div>
+        <div class="col-sm-4"><div>.col-sm-4</div></div>
+      </div>
+      <div class="row">
+        <div class="col-xs-6 col-md-8"><div>.col-xs-6 .col-md-8</div></div>
+        <div class="col-xs-6 col-md-4"><div>.col-xs-6 .col-md-4</div></div>
+      </div>
+      <div class="row">
+        <div class="col-md-6 col-md-offset-3"><div>.col-md-6 .col-md-offset-3</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="buttons">
+    <h2>Buttons</h2>
+    <p class="hig"><b><code>.btn-primary</code> is the default action</b>, the one Return triggers. One per form or dialog, never on a destructive action (<b>HIG p. 206</b>). Name buttons with verbs, three words at most, in title case (<b>p. 206</b>). Add "…" only when the button asks for more input (<b>p. 207</b>).</p>
+    <div class="example">
+      <div class="btn-toolbar">
+        <button type="button" class="btn btn-default">Ordinary</button>
+        <button type="button" class="btn btn-primary">Save</button>
+        <button type="button" class="btn btn-danger">Erase Disk</button>
+        <button type="button" class="btn btn-link">Learn More</button>
+        <button type="button" class="btn btn-default" disabled>Unavailable</button>
+      </div>
+    </div>
+    <div class="example">
+      <div class="btn-toolbar">
+        <button type="button" class="btn btn-primary btn-sm">Small</button>
+        <button type="button" class="btn btn-primary">Default</button>
+        <button type="button" class="btn btn-primary btn-lg">Large</button>
+        <div class="btn-group" role="group" aria-label="Alignment">
+          <button type="button" class="btn btn-default active" aria-pressed="true">Left</button>
+          <button type="button" class="btn btn-default" aria-pressed="false">Center</button>
+          <button type="button" class="btn btn-default" aria-pressed="false">Right</button>
+        </div>
+        <button type="button" class="btn btn-default">Inbox <span class="badge">4</span></button>
+      </div>
+    </div>
+    <p class="hig">Unavailable buttons stay in place, dimmed, so the page doesn't shift under the user (<b>p. 11</b>). Pressed buttons darken while held (<b>p. 205</b>).</p>
+  </section>
+
+  <section class="doc-section" id="forms">
+    <h2>Forms</h2>
+    <p class="hig">Group related choices in a <code>fieldset</code> with a <code>legend</code> (<b>HIG pp. 211–212</b>). A checkbox label must imply its opposite, otherwise use two radio buttons (<b>p. 212</b>). An error shows color <em>and</em> words that say how to fix it (<b>pp. 263, 310</b>).</p>
+    <form class="example" onsubmit="return false">
+      <div class="row">
+        <div class="col-sm-6">
+          <div class="form-group">
+            <label for="f-name">Name</label>
+            <input class="form-control" id="f-name" placeholder="Ada Lovelace">
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="form-group has-error">
+            <label class="control-label" for="f-email">Email</label>
+            <input class="form-control" id="f-email" value="ada@" aria-invalid="true" aria-describedby="f-email-help">
+            <span class="help-block" id="f-email-help">Add the part after the @, such as example.com.</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="f-site">Website</label>
+        <div class="input-group">
+          <span class="input-group-addon">https://</span>
+          <input class="form-control" id="f-site" placeholder="example.com">
+          <span class="input-group-btn"><button class="btn btn-default" type="button">Check</button></span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="f-plan">Plan</label>
+        <select class="form-control" id="f-plan"><option>Starter</option><option>Business</option><option>Custom</option></select>
+      </div>
+      <div class="row">
+        <div class="col-sm-6">
+          <fieldset>
+            <legend>Alignment</legend>
+            <div class="radio"><label><input type="radio" name="align" checked> Left</label></div>
+            <div class="radio"><label><input type="radio" name="align"> Centered</label></div>
+            <div class="radio"><label><input type="radio" name="align"> Right</label></div>
+          </fieldset>
+        </div>
+        <div class="col-sm-6">
+          <fieldset>
+            <legend>Options</legend>
+            <div class="checkbox"><label><input type="checkbox" checked> Read-only</label></div>
+            <div class="checkbox"><label><input type="checkbox"> Email me a copy</label></div>
+            <div class="checkbox disabled"><label><input type="checkbox" disabled> Archive (needs a paid plan)</label></div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="f-notes">Notes</label>
+        <textarea class="form-control" id="f-notes" aria-describedby="f-notes-help"></textarea>
+        <span class="help-block" id="f-notes-help">Optional. Only you can see this.</span>
+      </div>
+      <div class="btn-toolbar" style="justify-content:flex-end">
+        <button type="reset" class="btn btn-default">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </div>
+    </form>
+    <form class="example form-inline" onsubmit="return false">
+      <div class="form-group"><label for="f-q">Search</label><input class="form-control" id="f-q" placeholder="Recipes"></div>
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+  </section>
+
+  <section class="doc-section" id="tables">
+    <h2>Tables</h2>
+    <p class="hig">Row states add a bar at the row's start, so meaning doesn't ride on tint alone (<b>HIG p. 263</b>).</p>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead><tr><th>Invoice</th><th>Client</th><th>Status</th><th class="numeric">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>#1041</td><td>Harbor Dental</td><td><span class="label label-success">Paid</span></td><td class="numeric">$1,200.00</td></tr>
+          <tr class="warning"><td>#1042</td><td>Ridge Roofing</td><td><span class="label label-warning">Due Soon</span></td><td class="numeric">$860.00</td></tr>
+          <tr class="danger"><td>#1043</td><td>Linden Bakery</td><td><span class="label label-danger">Overdue</span></td><td class="numeric">$2,450.00</td></tr>
+          <tr><td>#1044</td><td>Cobalt Studio</td><td><span class="label">Draft</span></td><td class="numeric">$310.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="doc-section" id="navs">
+    <h2>Navs</h2>
+    <div class="example">
+      <ul class="nav nav-tabs" role="tablist">
+        <li class="active"><a href="#tab-a" data-toggle="tab" role="tab" aria-selected="true">Overview</a></li>
+        <li><a href="#tab-b" data-toggle="tab" role="tab" aria-selected="false">Details</a></li>
+        <li class="disabled"><a href="#" aria-disabled="true">History</a></li>
+      </ul>
+      <div class="tab-content">
+        <div class="tab-pane active" id="tab-a" role="tabpanel"><p>The overview pane. Click Details to switch.</p></div>
+        <div class="tab-pane" id="tab-b" role="tabpanel"><p>The details pane.</p></div>
+      </div>
+      <ul class="nav nav-pills">
+        <li class="active"><a href="#navs">Week</a></li>
+        <li><a href="#navs">Month</a></li>
+        <li><a href="#navs">Year</a></li>
+      </ul>
+      <ol class="breadcrumb">
+        <li><a href="#navs">Home</a></li><li><a href="#navs">Recipes</a></li><li class="active" aria-current="page">Bread</li>
+      </ol>
+      <ul class="pagination">
+        <li class="disabled"><span>Previous</span></li>
+        <li class="active"><span aria-current="page">1</span></li>
+        <li><a href="#navs">2</a></li><li><a href="#navs">3</a></li>
+        <li><a href="#navs">Next</a></li>
+      </ul>
+      <details class="dropdown">
+        <summary class="btn btn-default">Sort By</summary>
+        <ul class="dropdown-menu">
+          <li class="dropdown-header">Order</li>
+          <li><a href="#navs">Newest</a></li>
+          <li><a href="#navs">Oldest</a></li>
+          <li class="divider" role="separator"></li>
+          <li class="disabled"><a href="#navs" aria-disabled="true">Most Popular</a></li>
+        </ul>
+      </details>
+    </div>
+    <p class="hig">Unavailable items stay visible and dimmed (<b>HIG p. 11</b>). A menu opens at least as wide as its button (<b>p. 89</b>). The navbar menu button carries a word, not just three lines (<b>p. 228</b>).</p>
+  </section>
+
+  <section class="doc-section" id="alerts">
+    <h2>Alerts</h2>
+    <p class="hig">The HIG's three alert kinds, each with its own shape so color is never the only cue (<b>HIG pp. 195–196, 263</b>). Say what happened, why, and what to do, in the user's words (<b>pp. 310–311</b>).</p>
+    <div class="alert alert-info"><strong>Note.</strong> Your site will be offline for about 5 minutes tonight at 11 PM for an update.</div>
+    <div class="alert alert-warning"><strong>Caution.</strong> Deleting “Spring Menu” also removes its 12 photos. You can't undo this.</div>
+    <div class="alert alert-danger"><strong>Can't publish “Spring Menu”.</strong> It has no title. Add a title, then publish again.</div>
+    <div class="alert alert-success alert-dismissible"><button type="button" class="close" data-dismiss="alert" aria-label="Dismiss">×</button><strong>Published.</strong> “Spring Menu” is live.</div>
+  </section>
+
+  <section class="doc-section" id="labels">
+    <h2>Labels and Badges</h2>
+    <p>
+      <span class="label">Draft</span>
+      <span class="label label-primary">New</span>
+      <span class="label label-success">Paid</span>
+      <span class="label label-warning">Due Soon</span>
+      <span class="label label-danger">Overdue</span>
+      <span class="badge">12</span>
+    </p>
+  </section>
+
+  <section class="doc-section" id="panels">
+    <h2>Panels</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel">
+          <div class="panel-heading"><h3 class="panel-title">Panel Title</h3></div>
+          <div class="panel-body"><p>Panel content.</p></div>
+          <div class="panel-footer">Panel footer</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-primary">
+          <div class="panel-heading"><h3 class="panel-title">Primary Panel</h3></div>
+          <div class="panel-body"><p>Use one at most per page.</p></div>
+        </div>
+        <div class="well">A well, for quiet asides.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="modal">
+    <h2>Modal</h2>
+    <p class="hig">A native <code>&lt;dialog&gt;</code>. It sits one-fifth of the way down (<b>HIG p. 150</b>), the action button is last with Cancel to its left (<b>p. 196</b>), the destructive choice sits apart (<b>p. 201</b>), and Escape means Cancel (<b>p. 206</b>). No close box, and a click outside does nothing (<b>pp. 10, 186</b>).</p>
+    <div class="example">
+      <button type="button" class="btn btn-default" data-toggle="modal" data-target="#demo-modal">Close Document…</button>
+      <span id="demo-result" class="text-muted" aria-live="polite"></span>
+    </div>
+    <dialog class="modal" id="demo-modal" aria-labelledby="demo-modal-title">
+      <form method="dialog">
+        <div class="modal-header"><h2 class="modal-title" id="demo-modal-title">Save changes to “Spring Menu” before closing?</h2></div>
+        <div class="modal-body"><p>If you don't save, your changes from the last 10 minutes are lost.</p><div class="form-group"><label for="demo-name">Save As</label><input class="form-control" id="demo-name" value="Spring Menu"></div></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default pull-left" data-dismiss="modal" value="discard">Don't Save</button>
+          <button type="button" class="btn btn-default" data-dismiss="modal" value="cancel">Cancel</button>
+          <button class="btn btn-primary" value="save" autofocus>Save</button>
+        </div>
+      </form>
+    </dialog>
+  </section>
+
+  <footer class="doc-section text-muted small">
+    <p>sws-ui is MIT licensed. Made by <a href="https://saywebsolutions.com">Say Web Solutions</a>. Design rules from Apple's <em>Macintosh Human Interface Guidelines</em> (1992), via <a href="https://github.com/saywebsolutions/apple-hig-1992">apple-hig-1992</a>.</p>
+  </footer>
+</main>
+
+<script src="dist/sws.js"></script>
+<script>
+  // Docs: theme switch and modal result
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('[data-theme-set]');
+    function mark() {
+      var cur = root.dataset.theme || '';
+      buttons.forEach(function (b) {
+        var on = b.getAttribute('data-theme-set') === cur;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-theme-set');
+        if (v) root.dataset.theme = v; else delete root.dataset.theme;
+        try { v ? localStorage.setItem('sws-theme', v) : localStorage.removeItem('sws-theme'); } catch (e) {}
+        mark();
+      });
+    });
+    mark();
+    var m = document.getElementById('demo-modal');
+    m.addEventListener('close', function () {
+      var words = { save: 'Saved.', discard: 'Closed without saving.', cancel: 'Cancelled. Nothing changed.' };
+      document.getElementById('demo-result').textContent = words[m.returnValue] || words.cancel;
+      m.returnValue = '';
+    });
+  })();
+</script>
+</body>
+</html>
