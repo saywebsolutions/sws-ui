@@ -2,8 +2,6 @@
 
 Why sws-ui looks and behaves the way it does. Each rule cites the printed page in Apple's *Macintosh Human Interface Guidelines* (1992), via the distilled digests in [apple-hig-1992](https://github.com/saywebsolutions/apple-hig-1992).
 
-To look up any rule here, or review your own pages against the whole book, install the [hig-1992 MCP server](https://github.com/saywebsolutions/apple-hig-1992#2-mcp-server-mcp) and ask Claude.
-
 The book is about 1992 Macintosh software, not web pages. Where a rule is translated to the web, the **Applied** column says how, and that translation is ours, not the book's.
 
 ## Principles
