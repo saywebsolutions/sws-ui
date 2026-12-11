@@ -32,6 +32,21 @@ Every color is a `light-dark()` pair on `:root`. Override any token:
 
 The visitor's system setting picks light or dark. Force one with `<html data-theme="light">` or `"dark"`.
 
+### Ready-made themes
+
+A theme is a small file of token overrides, loaded after the main stylesheet. Each one has a light and a dark side and passes the same contrast check.
+
+| Theme | File | Look |
+|---|---|---|
+| Slate | `dist/themes/slate.min.css` | Steel greys with a soft sheen on the navbar and buttons, after [Bootswatch 3 Slate](https://bootswatch.com/3/slate/). Dark is Slate's own palette; light is the same palette turned around. |
+
+```html
+<link rel="stylesheet" href="dist/sws.min.css">
+<link rel="stylesheet" href="dist/themes/slate.min.css">
+```
+
+To add a theme, put a CSS file in `src/themes/` and run the build.
+
 ## What's in it
 
 | Area | Classes |
@@ -65,7 +80,7 @@ npm run build  # writes dist/
 npm run check  # also prints every contrast pair and fails below target
 ```
 
-Source is plain CSS in `src/`, concatenated in file order. `build.mjs` generates the grid columns, minifies, and checks contrast. No dependencies.
+Source is plain CSS in `src/`, concatenated in file order; each file in `src/themes/` is built on its own into `dist/themes/`. `build.mjs` generates the grid columns, minifies, and checks contrast. No dependencies.
 
 ## License
 

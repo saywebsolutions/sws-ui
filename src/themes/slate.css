@@ -1,0 +1,53 @@
+/* Slate theme, after Bootswatch 3 "Slate" (https://bootswatch.com/3/slate/).
+   Dark mode uses Slate's own steel greys and status colours; light mode is the same
+   palette turned around. Muted text, borders and red are a little brighter than the
+   original so that every pair still meets WCAG AA. Load after sws.min.css. */
+
+:root {
+  --sws-bg:            light-dark(#f7f8f9, #272b30);
+  --sws-bg-alt:        light-dark(#e9ecef, #32383e);
+  --sws-bg-sunken:     light-dark(#dce0e4, #1c1e22);
+
+  --sws-text:          light-dark(#272b30, #dfe1e3);
+  --sws-text-muted:    light-dark(#555c63, #a9b0b6);
+
+  --sws-divider:       light-dark(#d0d5da, #3f454b);
+  --sws-border:        light-dark(#7a8288, #8d959c);
+
+  --sws-accent:        light-dark(#1b6a85, #5bc0de);
+  --sws-accent-strong: light-dark(#134f63, #8fd5ea);
+  --sws-on-accent:     light-dark(#ffffff, #14181c);
+  --sws-accent-tint:   light-dark(#dceef4, #1f3a44);
+
+  --sws-success:       light-dark(#2a7a2a, #62c462);
+  --sws-success-tint:  light-dark(#e3f3e3, #1d3320);
+  --sws-caution:       light-dark(#8a5200, #f89406);
+  --sws-caution-tint:  light-dark(#fdf0d9, #3a2a0c);
+  --sws-danger:        light-dark(#b3261e, #f4827e);
+  --sws-on-danger:     light-dark(#ffffff, #1f0d0b);
+  --sws-danger-tint:   light-dark(#fdecea, #3d1b1a);
+
+  --sws-focus:         light-dark(#1b6a85, #5bc0de);
+
+  --sws-font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --sws-radius: 4px;
+  --sws-radius-sm: 3px;
+
+  /* Slate's raised look: a soft top-to-bottom sheen on bars and buttons */
+  --sws-slate-bar:   light-dark(#e3e7eb, #3a3f44);
+  --sws-slate-sheen: linear-gradient(light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.07)), transparent 60%, light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.12)));
+}
+
+.navbar {
+  background: var(--sws-slate-sheen), var(--sws-slate-bar);
+  border-bottom: 1px solid light-dark(#c9ced4, #1c1e22);
+}
+.navbar-nav > li > a:hover { background: light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.2)); }
+
+.btn { background-image: var(--sws-slate-sheen); }
+.btn:not(.btn-primary, .btn-link, .active, :active) { background-color: var(--sws-bg-alt); }
+.btn:not(.btn-primary, .btn-link, .btn-danger, .active, :active):hover { background-color: var(--sws-bg-sunken); }
+.btn-link { background-image: none; }
+
+.panel, .modal { background: light-dark(#ffffff, #2e3338); }
+.well { background: var(--sws-bg-sunken); }
