@@ -103,10 +103,23 @@ const kb = (s) => `${(Buffer.byteLength(s) / 1024).toFixed(1)} KB`;
 console.log(`dist/sws.css      ${kb(banner + css)}`);
 console.log(`dist/sws.min.css  ${kb(banner + minify(css))}`);
 
-const rows = contrast(readFileSync('src/00-tokens.css', 'utf8'));
+// Themes: token overrides shipped beside the main stylesheet, each held to the same contrast targets
+const baseTokens = readFileSync('src/00-tokens.css', 'utf8');
+const rows = contrast(baseTokens).map((r) => ({ ...r, theme: 'default' }));
+const themes = readdirSync('src/themes').filter((f) => f.endsWith('.css')).sort();
+mkdirSync('dist/themes', { recursive: true });
+for (const f of themes) {
+  const theme = readFileSync(`src/themes/${f}`, 'utf8');
+  const name = f.replace(/\.css$/, '');
+  writeFileSync(`dist/themes/${f}`, banner + theme);
+  writeFileSync(`dist/themes/${name}.min.css`, banner + minify(theme) + '\n');
+  console.log(`dist/themes/${name}.min.css  ${kb(banner + minify(theme))}`);
+  rows.push(...contrast(baseTokens + theme).map((r) => ({ ...r, theme: name })));
+}
+
 const failed = rows.filter((r) => !r.ok);
 if (process.argv.includes('--check')) {
-  for (const r of rows) console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.ratio.toFixed(2).padStart(5)} >= ${r.min}  ${r.mode.padEnd(5)} ${r.pair}`);
+  for (const r of rows) console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.ratio.toFixed(2).padStart(5)} >= ${r.min}  ${r.theme.padEnd(8)} ${r.mode.padEnd(5)} ${r.pair}`);
 }
 if (failed.length) {
   console.error(`\n${failed.length} contrast pair(s) below target`);
